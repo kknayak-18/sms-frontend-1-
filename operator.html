@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Operator Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="navbar">
+  <span>🛠️ Operator Dashboard</span>
+  <span id="uname"></span>
+  <button class="btn-logout" onclick="logout()">Logout</button>
+</div>
+<div class="dashboard">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('records',this)">📋 Records</button>
+    <button class="tab" onclick="showTab('activity',this)">📌 Activity</button>
+  </div>
+  <div id="records" class="section">
+    <div class="card">
+      <h3>Add Record</h3>
+      <input type="text" id="rtitle" placeholder="Title">
+      <input type="text" id="rdesc"  placeholder="Description">
+      <button class="btn-add" onclick="addRecord()">Add</button>
+    </div>
+    <div class="card">
+      <h3>Manage Records</h3>
+      <table><thead><tr><th>ID</th><th>Title</th><th>Description</th><th>Action</th></tr></thead>
+      <tbody id="rec-table"></tbody></table>
+    </div>
+  </div>
+  <div id="activity" class="section" style="display:none">
+    <div class="card"><h3>My Activity</h3>
+      <table><thead><tr><th>ID</th><th>Action</th><th>Status</th></tr></thead>
+      <tbody id="act-table"></tbody></table>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script>
+  document.getElementById("uname").textContent = "Hi, " + localStorage.getItem("name");
+  loadRecords(); loadActivity();
+</script>
+</body>
+</html>
